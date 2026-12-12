@@ -1,2 +1,14 @@
 # vigilant-couscous
-عوات زفاف رقمية تفاعلية بتصميم ملكي كلاسيكي من استوديو سنادة للتصميم (SINADA DESIGN). Interactive digital wedding invitations by SINADA DESIGN — featuring classic royal styling, live countdowns, venue maps, and WhatsApp RSVP.
+# 💍 SINADA Wedding Invitations | دعوات الزفاف الرقمية
+
+منصة دعوات زفاف إلكترونية تفاعلية مصممة ومطورة بواسطة **SINADA DESIGN (سنادة للتصميم)**، مخصصة للمشاركة السريعة عبر واتساب ومنصات التواصل.
+
+## ✨ المميزات
+- تصميم ملكي كلاسيكي متجاوب بالكامل مع شاشات الهواتف.
+- مؤقت عد تنازلي مباشر لموعد الحفل.
+- موسيقى خلفية هادئة عند فتح الدعوة.
+- رابط مباشر لموقع الصالة على خرائط جوجل.
+- زر تأكيد الحضور الفوري عبر واتساب.
+
+---
+🔗 **الموقع الرئيسي:** [SINADA DESIGN Portfolio](https://sinadadesign.github.io/sinada-portfolio/)
