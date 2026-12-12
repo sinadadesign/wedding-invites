@@ -1,4 +1,4 @@
-# vigilant-couscous
+# wedding invites
 # 💍 SINADA Wedding Invitations | دعوات الزفاف الرقمية
 
 منصة دعوات زفاف إلكترونية تفاعلية مصممة ومطورة بواسطة **SINADA DESIGN (سنادة للتصميم)**، مخصصة للمشاركة السريعة عبر واتساب ومنصات التواصل.
