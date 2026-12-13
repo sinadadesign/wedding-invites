@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة المدعوين ومسح QR — SINADA DESIGN</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #12100e;
+      color: #f6efe2;
+      margin: 0;
+      padding: 16px;
+    }
+    .box {
+      max-width: 520px;
+      margin: 0 auto 18px;
+      background: #1e1a16;
+      border: 1px solid #8c6d3f;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    h2 { margin-top: 0; color: #e2be7a; font-size: 18px; }
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      margin: 6px 0;
+      border-radius: 8px;
+      border: 1px solid #5a482d;
+      font-size: 15px;
+    }
+    input { background: #14110f; color: #fff; }
+    button {
+      background: #c89d54;
+      color: #14110f;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover { background: #dcb36a; }
+    .guest-card {
+      background: #151210;
+      border: 1px solid #3c3122;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .qr-wrap { background: #fff; padding: 6px; border-radius: 8px; }
+    .status-ok { color: #5ce69b; font-weight: bold; }
+    .status-full { color: #ff6b6b; font-weight: bold; }
+    #reader { width: 100%; margin-top: 10px; border-radius: 10px; overflow: hidden; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>إضافة ضيف وتوليد QR</h2>
+    <input id="guestName" type="text" placeholder="اسم الضيف (مثال: أ. طارق علي)" />
+    <input id="allowedCount" type="number" min="1" value="2" placeholder="عدد الأشخاص المسموح" />
+    <button onclick="addGuest()">حفظ الضيف وتوليد الباركود</button>
+  </div>
+
+  <div class="box">
+    <h2>مسح باركود الدخول</h2>
+    <button onclick="startScanner()">تشغيل الكاميرا للمسح</button>
+    <div id="reader"></div>
+    <div id="scanResult" style="margin-top: 12px; font-size: 16px;"></div>
+  </div>
+
+  <div class="box">
+    <h2>قائمة المدعوين (<span id="totalCount">0</span>)</h2>
+    <div id="guestsList"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, increment, getDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBZCzt_Iclf1H2GPmsB2peStmusc477xyw",
+      authDomain: "sinada-weddinginvites.firebaseapp.com",
+      projectId: "sinada-weddinginvites",
+      storageBucket: "sinada-weddinginvites.firebasestorage.app",
+      messagingSenderId: "11962351607",
+      appId: "1:11962351607:web:5826b113b7f7a03cb278f2",
+      measurementId: "G-DZ944HC5PS"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const guestsCol = collection(db, "guests");
+
+    window.addGuest = async function () {
+      const nameInput = document.getElementById("guestName");
+      const countInput = document.getElementById("allowedCount");
+      const name = nameInput.value.trim();
+      const allowedCount = parseInt(countInput.value, 10) || 1;
+
+      if (!name) return alert("اكتب اسم الضيف أولاً");
+
+      await addDoc(guestsCol, {
+        name,
+        allowedCount,
+        scannedCount: 0,
+        createdAt: new Date().toISOString()
+      });
+
+      nameInput.value = "";
+      countInput.value = "2";
+    };
+
+    onSnapshot(guestsCol, (snapshot) => {
+      const listEl = document.getElementById("guestsList");
+      const totalEl = document.getElementById("totalCount");
+      listEl.innerHTML = "";
+      totalEl.textContent = snapshot.size;
+
+      snapshot.forEach((docSnap) => {
+        const g = docSnap.data();
+        const id = docSnap.id;
+        const isFull = g.scannedCount >= g.allowedCount;
+
+        const card = document.createElement("div");
+        card.className = "guest-card";
+
+        const info = document.createElement("div");
+        info.innerHTML = `
+          <div><strong>${g.name}</strong></div>
+          <div class="${isFull ? "status-full" : "status-ok"}">
+            دخل: ${g.scannedCount} من ${g.allowedCount}
+          </div>
+          <div style="font-size:12px; color:#b8aa94;">كود: ${id}</div>
+        `;
+
+        const qrBox = document.createElement("div");
+        qrBox.className = "qr-wrap";
+        const qrDiv = document.createElement("div");
+        qrBox.appendChild(qrDiv);
+        new QRCode(qrDiv, { text: id, width: 76, height: 76 });
+
+        card.appendChild(info);
+        card.appendChild(qrBox);
+        listEl.appendChild(card);
+      });
+    });
+
+    let scanner = null;
+    let lastScanned = "";
+
+    window.startScanner = function () {
+      const resultEl = document.getElementById("scanResult");
+      if (scanner) return;
+
+      scanner = new Html5Qrcode("reader");
+      scanner.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: 220 },
+        async (decodedText) => {
+          if (decodedText === lastScanned) return;
+          lastScanned = decodedText;
+          setTimeout(() => { lastScanned = ""; }, 2500);
+
+          const guestRef = doc(db, "guests", decodedText.trim());
+          const snap = await getDoc(guestRef);
+
+          if (!snap.exists()) {
+            resultEl.innerHTML = `<span class="status-full">❌ الكود غير مسجل في القائمة</span>`;
+            return;
+          }
+
+          const g = snap.data();
+          if (g.scannedCount >= g.allowedCount) {
+            resultEl.innerHTML = `<span class="status-full">⚠️ ${g.name}: اكتمل العدد (${g.scannedCount}/${g.allowedCount})</span>`;
+            return;
+          }
+
+          await updateDoc(guestRef, {
+            scannedCount: increment(1),
+            lastScanAt: new Date().toISOString()
+          });
+
+          resultEl.innerHTML = `<span class="status-ok">✅ مرحباً ${g.name} — تم تسجيل دخول (${g.scannedCount + 1} من ${g.allowedCount})</span>`;
+        },
+        () => {}
+      ).catch(() => {
+        resultEl.innerHTML = `<span class="status-full">تعذر تشغيل الكاميرا — تأكد من السماح بالصلاحية ووجود كاميرا أو فتح الصفحة عبر HTTPS</span>`;
+      });
+    };
+  </script>
+</body>
+</html>

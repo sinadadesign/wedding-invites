@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة زفاف ملكية — SINADA DESIGN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --ivory: #fbf7ef;
+      --ivory-soft: rgba(251, 247, 239, 0.88);
+      --ink: #241b12;
+      --ink-muted: #6c5b49;
+      --gold: #c69c4e;
+      --gold-deep: #96702b;
+      --gold-light: #ebd096;
+      --border-gold: rgba(198, 156, 78, 0.35);
+      --shadow-royal: 0 20px 50px rgba(36, 27, 18, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Tajawal", sans-serif;
+      background: #1a140e;
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* غلاف الختم الذهبي الملكي */
+    #sealCurtain {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: radial-gradient(circle at center, #2d2115 0%, #140f0a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #f8eedb;
+      transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #sealCurtain.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .curtain-ornament {
+      font-family: "Amiri", serif;
+      font-size: 15px;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    .curtain-title {
+      font-family: "Aref Ruqaa", serif;
+      font-size: 34px;
+      color: #fff6e5;
+      margin: 0 0 10px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .curtain-sub {
+      font-size: 14px;
+      color: #decba8;
+      margin-bottom: 34px;
+      max-width: 320px;
+      line-height: 1.7;
+    }
+
+    .wax-seal-btn {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 2px solid rgba(246, 221, 166, 0.65);
+      background: radial-gradient(circle at 32% 28%, #e5be73, #b58838 65%, #7d591c 100%);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.6),
+        inset 0 2px 6px rgba(255, 244, 214, 0.6),
+        0 0 0 8px rgba(198, 156, 78, 0.14);
+      color: #261909;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.05);
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.65),
+        inset 0 2px 8px rgba(255, 244, 214, 0.75),
+        0 0 0 12px rgba(198, 156, 78, 0.2);
+    }
+
+    .seal-monogram {
+      font-family: "Aref Ruqaa", serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .seal-tap {
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 4px;
+      opacity: 0.85;
+    }
+
+    /* خلفية الدعوة الملكية */
+    .royal-stage {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(235, 208, 150, 0.42), transparent 58%),
+        linear-gradient(180deg, #f5ecd9 0%, #efe2c6 48%, #e6d5b3 100%);
+      padding: 28px 16px 96px;
+    }
+
+    .container {
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    .royal-card {
+      background: var(--ivory-soft);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 26px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-royal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .royal-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(198, 156, 78, 0.22);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .header-block {
+      text-align: center;
+      padding: 10px 4px 16px;
+    }
+
+    .bismillah {
+      font-family: "Amiri", serif;
+      font-size: 21px;
+      color: var(--gold-deep);
+      margin-bottom: 8px;
+    }
+
+    .invitation-label {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .couple-names {
+      font-family: "Aref Ruqaa", serif;
+      font-size: 36px;
+      color: var(--ink);
+      margin: 6px 0;
+      line-height: 1.3;
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px auto;
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    .gold-divider::before,
+    .gold-divider::after {
+      content: "";
+      height: 1px;
+      width: 68px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .welcome-verse {
+      font-family: "Amiri", serif;
+      font-size: 18px;
+      color: #483827;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .section-heading {
+      font-family: "Amiri", serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+      margin: 0 0 14px;
+    }
+
+    /* العداد التنازلي */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .time-box {
+      background: #fffdf9;
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .time-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-deep);
+    }
+
+    .time-lbl {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* تفاصيل الموعد والصالة */
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 4px;
+      border-bottom: 1px dashed rgba(198, 156, 78, 0.3);
+      font-size: 14px;
+    }
+
+    .info-row:last-of-type { border-bottom: none; }
+    .info-lbl { color: var(--ink-muted); font-weight: 500; }
+    .info-val { color: var(--ink); font-weight: 700; text-align: left; }
+
+    .royal-btn {
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #d4ac5e, #a67c32);
+      color: #fffdf8;
+      font-family: "Tajawal", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(166, 124, 50, 0.28);
+    }
+
+    .royal-btn.outline {
+      background: transparent;
+      color: var(--gold-deep);
+      border: 1px solid var(--gold);
+      box-shadow: none;
+    }
+
+    /* بطاقة دخول الضيف والباركود */
+    .guest-pass {
+      background: linear-gradient(160deg, #271e15, #18120c);
+      color: #fbf5e8;
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+    }
+
+    .guest-badge {
+      display: inline-block;
+      background: rgba(212, 172, 94, 0.18);
+      border: 1px solid rgba(212, 172, 94, 0.55);
+      color: var(--gold-light);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .guest-title-name {
+      font-family: "Amiri", serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: #fff6e3;
+      margin: 4px 0;
+    }
+
+    .guest-seats {
+      font-size: 14px;
+      color: #e3d1b0;
+      margin-bottom: 14px;
+    }
+
+    .qr-frame {
+      width: 164px;
+      height: 164px;
+      margin: 0 auto 10px;
+      padding: 10px;
+      background: #ffffff;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .guest-id-tag {
+      font-size: 12px;
+      color: #bfa982;
+      margin-bottom: 12px;
+    }
+
+    .demo-switch {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .demo-chip {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f3dfb8;
+      border: 1px solid rgba(212, 172, 94, 0.4);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* جدول الفقرات */
+    .timeline-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(198, 156, 78, 0.2);
+    }
+
+    .timeline-item:last-child { border-bottom: none; }
+    .time-pill {
+      background: #f3e7ce;
+      color: var(--gold-deep);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    /* تأكيد الحضور والتهاني */
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(150, 112, 43, 0.35);
+      background: #fffdf9;
+      color: var(--ink);
+      font-family: "Tajawal", sans-serif;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .wish-item {
+      background: #fffdf9;
+      border: 1px solid rgba(198, 156, 78, 0.25);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .wish-author { font-weight: 700; color: var(--gold-deep); font-size: 13px; }
+    .wish-text { font-size: 14px; color: var(--ink); margin-top: 4px; line-height: 1.6; }
+
+    .footer-sign {
+      text-align: center;
+      font-size: 12px;
+      color: #6f5d47;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- غلاف الختم الذهبي -->
+  <div id="sealCurtain">
+    <div class="curtain-ornament">دعوة زفاف ملكية</div>
+    <h1 class="curtain-title">عمار &amp; رهف</h1>
+    <p class="curtain-sub">اضغط على الختم الذهبي لفتح بطاقة الدعوة ورمز الدخول الخاص بكم</p>
+    <button class="wax-seal-btn" onclick="openInvitation()">
+      <span class="seal-monogram">ع &amp; ر</span>
+      <span class="seal-tap">افتح الدعوة</span>
+    </button>
+  </div>
+
+  <!-- محتوى الدعوة الملكية -->
+  <div class="royal-stage">
+    <div class="container">
+
+      <!-- البطاقة الافتتاحية والعد التنازلي -->
+      <div class="royal-card header-block">
+        <div class="bismillah">بسم الله الرحمن الرحيم</div>
+        <div class="invitation-label">يتشرفان بدعوتكم لحضور حفل زفافهما</div>
+        <div class="couple-names">عمار &amp; رهف</div>
+        <div class="gold-divider">✦</div>
+        <p class="welcome-verse">
+          «وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا»
+        </p>
+
+        <div class="countdown-grid" id="countdown">
+          <div class="time-box"><div class="time-num" id="days">00</div><div class="time-lbl">يوم</div></div>
+          <div class="time-box"><div class="time-num" id="hours">00</div><div class="time-lbl">ساعة</div></div>
+          <div class="time-box"><div class="time-num" id="minutes">00</div><div class="time-lbl">دقيقة</div></div>
+          <div class="time-box"><div class="time-num" id="seconds">00</div><div class="time-lbl">ثانية</div></div>
+        </div>
+      </div>
+
+      <!-- بطاقة دخول الضيف وباركود QR -->
+      <div class="royal-card" style="padding: 14px;">
+        <div class="guest-pass">
+          <div id="passType" class="guest-badge">بطاقة دخول ملكية</div>
+          <div id="passName" class="guest-title-name">جاري تجهيز البطاقة...</div>
+          <div id="passSeats" class="guest-seats"></div>
+
+          <div id="passQr" class="qr-frame"></div>
+          <div id="passCode" class="guest-id-tag"></div>
+
+          <div class="demo-switch">
+            <button class="demo-chip" onclick="loadGuestPass('G001')">تجربة فرد (G001)</button>
+            <button class="demo-chip" onclick="loadGuestPass('G051')">تجربة عائلة (G051)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- الموعد وموقع الصالة -->
+      <div class="royal-card">
+        <h2 class="section-heading">الموعد ومكان الحفل</h2>
+        <div class="info-row">
+          <span class="info-lbl">التاريخ</span>
+          <span class="info-val">الخميس 31 ديسمبر 2026</span>
+        </div>
+        <div class="info-row">
+          <span class="info-lbl">الوقت</span>
+          <span class="info-val">الساعة 8:00 مساءً</span>
+        </div>
+        <div class="info-row">
+          <span class="info-lbl">الصالة</span>
+          <span class="info-val">قاعة اللؤلؤة — الخرطوم</span>
+        </div>
+        <a class="royal-btn" href="https://maps.google.com/?q=Khartoum+Sudan" target="_blank" rel="noopener">
+          فتح موقع الصالة على الخريطة
+        </a>
+      </div>
+
+      <!-- فقرات الحفل -->
+      <div class="royal-card">
+        <h2 class="section-heading">برنامج الليلة</h2>
+        <div class="timeline-item">
+          <span class="time-pill">08:00 م</span>
+          <div><strong>استقبال الضيوف</strong><div style="font-size:13px; color:#6c5b49;">ترحيب بالمدعوين ومسح بطاقات الدخول عند المدخل</div></div>
+        </div>
+        <div class="timeline-item">
+          <span class="time-pill">09:15 م</span>
+          <div><strong>زفّة العروسين</strong><div style="font-size:13px; color:#6c5b49;">دخول العروسين في أجواء احتفالية ملكية</div></div>
+        </div>
+        <div class="timeline-item">
+          <span class="time-pill">10:30 م</span>
+          <div><strong>مأدبة العشاء والتهاني</strong><div style="font-size:13px; color:#6c5b49;">تقديم الضيافة وتبادل التهاني والتبريكات</div></div>
+        </div>
+      </div>
+
+      <!-- تأكيد الحضور ودفتر التهاني -->
+      <div class="royal-card">
+        <h2 class="section-heading">تأكيد الحضور ودفتر التهاني</h2>
+        <input id="rsvpName" type="text" placeholder="الاسم الكريم" />
+        <select id="rsvpStatus">
+          <option value="سأحضر بكل سرور">سأحضر بكل سرور</option>
+          <option value="أعتذر لظروف طارئة">أعتذر لظروف طارئة</option>
+        </select>
+        <textarea id="rsvpWish" rows="3" placeholder="اكتب كلمة تهنئة أو دعوة طيبة للعروسين..."></textarea>
+        <button class="royal-btn" onclick="submitWish()">إرسال التهنئة وتأكيد الحضور</button>
+        <div id="wishesBox">
+          <div class="wish-item">
+            <div class="wish-author">أسرة د. عثمان الصادق • سأحضر بكل سرور</div>
+            <div class="wish-text">بارك الله لكما وبارك عليكما وجمع بينكما في خير، ألف مبروك.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-sign">SINADA DESIGN | سنادة — دعوات زفاف رقمية ملكية</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBZCzt_Iclf1H2GPmsB2peStmusc477xyw",
+      authDomain: "sinada-weddinginvites.firebaseapp.com",
+      projectId: "sinada-weddinginvites",
+      storageBucket: "sinada-weddinginvites.firebasestorage.app",
+      messagingSenderId: "11962351607",
+      appId: "1:11962351607:web:5826b113b7f7a03cb278f2",
+      measurementId: "G-DZ944HC5PS"
+    };
+
+    const FALLBACK_GUESTS = {
+      G001: { name: "أ. طارق حسن", allowedCount: 1, type: "فردية" },
+      G051: { name: "أسرة د. عثمان الصادق", allowedCount: 4, type: "عائلية" }
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.openInvitation = function () {
+      document.getElementById("sealCurtain").classList.add("opened");
+    };
+
+    function paintGuestPass(code, data) {
+      const count = Number(data.allowedCount) || 1;
+      const isFamily = count > 1 || (data.type && data.type.includes("عائل"));
+
+      document.getElementById("passType").textContent = isFamily ? "دعوة عائلية خاصة" : "دعوة فردية خاصة";
+      document.getElementById("passName").textContent = data.name;
+      document.getElementById("passSeats").textContent = isFamily
+        ? `عدد الأشخاص المسموح لهم بالدخول: ${count} أفراد`
+        : "الدعوة صالحة لدخول شخص واحد (1)";
+      document.getElementById("passCode").textContent = `رمز التحقق عند الباب: ${code}`;
+
+      const qrBox = document.getElementById("passQr");
+      qrBox.innerHTML = "";
+      new QRCode(qrBox, { text: code, width: 142, height: 142 });
+    }
+
+    window.loadGuestPass = async function (code) {
+      const cleanCode = (code || "G001").trim();
+      try {
+        const snap = await getDoc(doc(db, "guests", cleanCode));
+        if (snap.exists()) {
+          paintGuestPass(cleanCode, snap.data());
+          return;
+        }
+      } catch (err) {}
+
+      if (FALLBACK_GUESTS[cleanCode]) {
+        paintGuestPass(cleanCode, FALLBACK_GUESTS[cleanCode]);
+      } else {
+        paintGuestPass(cleanCode, { name: "ضيفنا الكريم", allowedCount: 1, type: "فردية" });
+      }
+    };
+
+    window.submitWish = function () {
+      const name = document.getElementById("rsvpName").value.trim() || "ضيف كريم";
+      const status = document.getElementById("rsvpStatus").value;
+      const wish = document.getElementById("rsvpWish").value.trim() || "ألف مبروك للعروسين ودامت الأفراح.";
+
+      const item = document.createElement("div");
+      item.className = "wish-item";
+      item.innerHTML = `<div class="wish-author">${name} • ${status}</div><div class="wish-text">${wish}</div>`;
+      document.getElementById("wishesBox").prepend(item);
+
+      document.getElementById("rsvpName").value = "";
+      document.getElementById("rsvpWish").value = "";
+    };
+
+    const targetDate = new Date("2026-12-31T20:00:00").getTime();
+    setInterval(() => {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    }, 1000);
+
+    const params = new URLSearchParams(window.location.search);
+    loadGuestPass(params.get("guest") || "G001");
+  </script>
+</body>
+</html>
